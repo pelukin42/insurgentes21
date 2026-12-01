@@ -72,7 +72,7 @@ section { margin-top: 44px; }
 .supuestos { margin-top: 12px; }
 
 /* scenarios */
-.escs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.escs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
 .esc { background: var(--card); border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .esc.sel { border: 2px solid var(--accent); background: var(--pick); padding: 23px; }
 .esc .big { font: 800 40px/1 var(--sans); letter-spacing: -.04em; }
@@ -108,6 +108,7 @@ body.ver-interno .interno { display: block; }
 .foot { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 16px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .int-toggle { font: 400 12px var(--mono); color: var(--muted); display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
 .print-only { display: none; }
+#steps .num > span { display: block; text-align: right; }
 
 @media (max-width: 560px) {
   .steps > div { grid-template-columns: 1fr auto; }
@@ -127,8 +128,8 @@ body.ver-interno .interno { display: block; }
   .lead { font-size: 11pt; }
   .escs { grid-template-columns: 1fr; }
   .esc, .esc.sel { border: 1px solid var(--line); background: #fff; padding: 14px 16px; break-inside: avoid; }
-  body.print-1 #esc2, body.print-2 #esc1 { display: none; }
-  body.print-1 .solo-2, body.print-2 .solo-1 { display: none; }
+  body.print-1 #esc2, body.print-1 #esc3, body.print-2 #esc1, body.print-2 #esc3, body.print-3 #esc1, body.print-3 #esc2 { display: none; }
+  body.print-1 .solo-2, body.print-1 .solo-3, body.print-2 .solo-1, body.print-2 .solo-3, body.print-3 .solo-1, body.print-3 .solo-2 { display: none; }
   .tbl tr.off { display: none; }
   .aviso { break-inside: avoid; }
 }
@@ -152,31 +153,28 @@ body.ver-interno .interno { display: block; }
 
   <div class="aviso">
     <span class="label">Antes de leer los montos mensuales</span>
-    <p><b>Hoy no hay estadística</b> de cuántas llamadas, mensajes y reservas recibe Insurgentes 21 por cada canal. Por eso el costo de proveedores, sobre todo el de voz que se cobra por minuto, es una <b>estimación</b>. Los primeros 2 a 3 meses el CRM mide el volumen real y con ese reporte se ajusta el monto.</p>
+    <p><b>Hoy no hay estadística</b> de cuántas llamadas, mensajes y reservas recibe Insurgentes 21 por cada canal. Por eso el costo de proveedores, sobre todo el de voz que se cobra por minuto, es una <b>estimación</b>. Desde que el CRM está listo corre un mes de prueba que mide el volumen real, y con ese reporte se fija la mensualidad definitiva.</p>
   </div>
 
   <!-- INSTALACIÓN -->
   <section>
-    <div class="sec-head"><h2>Instalación · pago único</h2><span class="label">Igual en los dos escenarios</span></div>
+    <div class="sec-head"><h2>Instalación · pago único</h2><span class="label">Igual en los tres escenarios</span></div>
     <div class="tbl-wrap">
     <table class="tbl" id="tblInst">
       <thead><tr><th>Módulo</th><th>Monto</th></tr></thead>
       <tbody>
-        <tr data-m="sitio"><td><label class="chk"><input type="checkbox" id="m-sitio" checked><span><b>Sitio web de experiencia</b><span class="d">Ya desarrollado y en revisión en insurgentes21.netlify.app. Bilingüe, carta completa, eventos, reseñas y estadísticas. Dominio insurgentes21.com del restaurante.</span></span></label></td><td class="num" data-v="680"></td></tr>
-        <tr data-m="crm"><td><span class="chk"><span><b>CRM omnicanal + agente de texto con IA</b><span class="fixed-tag">base</span><span class="d">Servidor propio, bandeja única, WhatsApp con el mismo número, Instagram, Messenger, chat web y correo. Asistente entrenado con la carta y las políticas de la casa.</span></span></span></td><td class="num" data-v="1000"></td></tr>
-        <tr data-m="voz"><td><label class="chk"><input type="checkbox" id="m-voz" checked><span><b>Agente de voz</b><span class="d">Atiende llamadas en español e inglés, responde dudas, toma reservas y pasa la llamada a una persona cuando hace falta.</span></span></label></td><td class="num" data-v="600"></td></tr>
-        <tr data-m="res"><td><label class="chk"><input type="checkbox" id="m-res" checked><span><b>Sistema propio de reservas</b><span class="d">Plano de mesas y turnos, panel para la recepción, confirmación y recordatorio por WhatsApp, lista de espera, registro de no-shows y botón de reservar en el sitio.</span></span></label></td><td class="num" data-v="1200"></td></tr>
-        <tr data-m="int"><td><span class="chk"><span><b>Integración entre sistemas</b><span class="d">Los agentes de voz y de texto reservan directo en el sistema propio y todo queda en el historial del cliente.</span></span></span></td><td class="num" data-v="200"></td></tr>
-        <tr class="sum"><td>Suma de módulos</td><td class="num" id="iLista"></td></tr>
-        <tr class="disc" id="rowDesc"><td>Descuento por paquete completo</td><td class="num" id="iDesc"></td></tr>
+        <tr><td><b>Sitio web de experiencia</b><span class="d">Ya desarrollado y en revisión en insurgentes21.netlify.app. Bilingüe, carta completa, eventos, reseñas y estadísticas. Dominio insurgentes21.com del restaurante.</span></td><td class="num">Incluido</td></tr>
+        <tr><td><b>CRM omnicanal + agente de texto con IA</b><span class="d">Servidor propio, bandeja única, WhatsApp con el mismo número, Instagram, Messenger, chat web y correo. Asistente entrenado con la carta y las políticas de la casa.</span></td><td class="num">Incluido</td></tr>
+        <tr><td><b>Agente de voz</b><span class="d">Atiende llamadas en español e inglés, responde dudas, toma reservas y pasa la llamada a una persona. Se activa en los escenarios 1 y 2.</span></td><td class="num">Incluido</td></tr>
+        <tr><td><b>Sistema propio de reservas</b><span class="d">Plano de mesas y turnos, panel para la recepción, confirmación y recordatorio por WhatsApp, lista de espera, registro de no-shows y botón de reservar en el sitio.</span></td><td class="num">Incluido</td></tr>
+        <tr><td><b>Integración, capacitación y entrenamiento supervisado</b><span class="d">Los agentes reservan directo en el sistema propio, todo queda en el historial del cliente, y el equipo recibe capacitación presencial.</span></td><td class="num">Incluido</td></tr>
         <tr class="sum"><td>Subtotal · sin IVA</td><td class="num" id="iSub"></td></tr>
         <tr><td>IVA 13%</td><td class="num" id="iIva"></td></tr>
         <tr class="total"><td>Total instalación</td><td class="num" id="iTot"></td></tr>
       </tbody>
     </table>
     </div>
-    <p class="note no-print" style="margin-top:10px">Desmarcá un módulo para ver el precio sin él. El descuento aplica solo con el paquete completo.</p>
-  </section>
+      </section>
 
   <!-- SUPUESTOS -->
   <section>
@@ -192,11 +190,11 @@ body.ver-interno .interno { display: block; }
 
   <!-- ESCENARIOS -->
   <section>
-    <div class="sec-head"><h2>Cada mes · elijan cómo pagar</h2><span class="label">Dos escenarios</span></div>
+    <div class="sec-head"><h2>Cada mes · elijan cómo pagar</h2><span class="label">Tres escenarios</span></div>
     <div class="escs">
 
       <article class="esc" id="esc1">
-        <span class="label">Escenario 1 · todo incluido</span>
+        <span class="label">Escenario 1 · texto y voz · todo incluido</span>
         <h3>Una sola mensualidad fija</h3>
         <p style="margin:0;font-size:14.5px">AxelSites paga y administra todos los proveedores. El restaurante recibe una factura por el mismo monto cada mes.</p>
         <div class="big"><span id="e1Tot"></span> <small>/ mes con IVA</small></div>
@@ -221,13 +219,13 @@ body.ver-interno .interno { display: block; }
 <li><b>Reporte mensual</b>: conversaciones y llamadas atendidas, tiempo de respuesta, reservas tomadas y eventos cotizados.</li>
 </ul></div>
         <ul class="pros"><li>Monto fijo y predecible, en colones o dólares.</li><li>No registran tarjetas en proveedores del exterior.</li><li>Mantenimiento, monitoreo, soporte y reporte mensual incluidos.</li></ul>
-        <ul class="cons"><li class="solo-voz">Los minutos de voz por encima del plan se cobran a $0,20 + IVA cada uno.</li><li>El monto se revisa a los 3 meses con el volumen real medido.</li></ul>
+        <ul class="cons"><li class="solo-voz">Los minutos de voz por encima del plan se cobran a $0,20 + IVA cada uno.</li><li>El monto se confirma al terminar el mes de prueba, con el volumen real medido.</li></ul>
         <div class="interno" id="e1Int"></div>
         <button class="pick" type="button" data-pick="1">Elegir escenario 1</button>
       </article>
 
       <article class="esc" id="esc2">
-        <span class="label">Escenario 2 · pago por consumo</span>
+        <span class="label">Escenario 2 · texto y voz · por consumo</span>
         <h3>Mantenimiento fijo, proveedores directo</h3>
         <p style="margin:0;font-size:14.5px">AxelSites cobra solo el mantenimiento. Los proveedores se pagan con la tarjeta del restaurante, a su nombre y según lo que se use.</p>
         <div class="big"><span id="e2Rng"></span> <small>/ mes estimado</small></div>
@@ -254,6 +252,33 @@ body.ver-interno .interno { display: block; }
         <button class="pick" type="button" data-pick="2">Elegir escenario 2</button>
       </article>
 
+      <article class="esc" id="esc3">
+        <span class="label">Escenario 3 · solo texto · por consumo</span>
+        <h3>Sin agente de voz</h3>
+        <p style="margin:0;font-size:14.5px">Igual que el escenario 2, sin el agente de voz: el teléfono sigue como hoy. Los proveedores se pagan con la tarjeta del restaurante, a su nombre y según lo que se use.</p>
+        <div class="big"><span id="e3Rng"></span> <small>/ mes estimado</small></div>
+        <table class="tbl prov">
+          <tr><td>Mantenimiento AxelSites · con IVA<span class="d">Detalle de servicios abajo. Único monto que factura AxelSites</span></td><td class="num" id="e3Mant"></td></tr>
+          <tr><td>Servidor y conector de mensajería <span class="est">estimado</span><span class="d">Servidor propio del CRM y reservas; conexión de WhatsApp, Instagram y Messenger</span></td><td class="num" id="e3Fijo"></td></tr>
+          <tr><td>IA del agente de texto <span class="est">estimado</span><span class="d" id="e3IaD"></span></td><td class="num" id="e3Ia"></td></tr>
+          <tr><td>Tarifas de Meta (WhatsApp) <span class="est">estimado</span><span class="d" id="e3MetaD"></span></td><td class="num" id="e3Meta"></td></tr>
+          <tr><td>IVA del banco por servicios digitales del exterior (13%) <span class="est">estimado</span></td><td class="num" id="e3IvaB"></td></tr>
+        </table>
+        <p class="est-note">Los rubros marcados "estimado" dependen del volumen real de llamadas y mensajes, que hoy no se ha medido.</p>
+        <div class="incl"><span class="label">Qué incluye el mantenimiento AxelSites</span><ul>
+<li><b>Revisión semanal</b> de conversaciones, y corrección de respuestas de los agentes.</li>
+<li><b>Actualización de contenido</b>: carta, precios, horarios, eventos y promociones en el sitio y el agente de texto.</li>
+<li><b>Sistema de reservas</b>: ajustes de mesas, turnos y políticas cuando cambien.</li>
+<li><b>Servidor al día</b>: actualizaciones de seguridad, certificados y respaldos.</li>
+<li><b>Monitoreo de canales</b> para que WhatsApp e Instagram no se desconecten.</li>
+<li><b>Soporte por WhatsApp</b> en horario laboral.</li>
+<li><b>Reporte mensual</b>: conversaciones atendidas, tiempo de respuesta, reservas tomadas y eventos cotizados.</li>
+</ul></div>
+        <ul class="pros"><li>La opción de menor costo mensual.</li><li>Pagan exactamente lo que consumen.</li><li>Todas las cuentas a nombre del restaurante desde el primer día.</li></ul>
+        <ul class="cons"><li>Las llamadas no se atienden con IA.</li><li>El monto cambia de un mes a otro.</li><li>Hay que registrar la tarjeta en 3 o 4 servicios del exterior.</li></ul>
+        <button class="pick" type="button" data-pick="3">Elegir escenario 3</button>
+      </article>
+
     </div>
     <p class="note" style="margin-top:14px">Precios de proveedores estimados con tarifas típicas de 2026: voz entre $0,10 y $0,15 por minuto, IA entre $0,01 y $0,05 por conversación, Meta cerca de $0,01 por recordatorio. Contestar a un cliente que escribe primero no tiene costo de Meta. Las promociones masivas por WhatsApp no están incluidas.</p>
   </section>
@@ -276,7 +301,7 @@ body.ver-interno .interno { display: block; }
 
   <div class="actions no-print">
     <button class="btn" id="dl" type="button" disabled>Descargar escenario elegido (PDF)</button>
-    <button class="btn ghost" id="dlBoth" type="button">Descargar los dos</button>
+    <button class="btn ghost" id="dlBoth" type="button">Descargar los tres</button>
     <span class="hint">Se abre la ventana de impresión: elegí "Guardar como PDF". Sale con los volúmenes que estén puestos arriba.</span>
   </div>
 
@@ -290,8 +315,7 @@ body.ver-interno .interno { display: block; }
 <script>
 (function () {
   var IVA = 0.13;
-  var PRECIO = { sitio: 680, crm: 1000, voz: 600, res: 1200, int: 200 };
-  var PAQUETE = 3500;               // precio con todo marcado
+  var INSTAL = 2000;                // instalación sin IVA ($2.260 con IVA)
   var MIN_INC = 1800, MIN_EXTRA = 0.20;
   var VOZ = [0.10, 0.15], IA = [0.01, 0.05], META = [0.008, 0.0125], FIJO = [40, 85];
 
@@ -308,23 +332,8 @@ body.ver-interno .interno { display: block; }
   var pick = 0;
 
   function calc() {
-    var on = { sitio: $("m-sitio").checked, crm: true, voz: $("m-voz").checked, res: $("m-res").checked };
-    on.int = on.voz || on.res;
-    var full = on.sitio && on.voz && on.res;
-
-    // instalación
-    var lista = 0;
-    document.querySelectorAll("#tblInst tr[data-m]").forEach(function (tr) {
-      var m = tr.dataset.m, v = PRECIO[m], td = tr.querySelector("[data-v]");
-      td.textContent = money(v);
-      tr.classList.toggle("off", !on[m]);
-      if (on[m]) lista += v;
-    });
-    var desc = full ? lista - PAQUETE : 0;
-    var sub = lista - desc;
-    $("iLista").textContent = money(lista);
-    $("rowDesc").hidden = !full;
-    $("iDesc").textContent = money(-desc);
+    var on = { sitio: true, crm: true, voz: true, res: true, int: true };
+    var sub = INSTAL;
     $("iSub").textContent = money(sub);
     $("iIva").textContent = money(sub * IVA);
     $("iTot").textContent = money(sub * (1 + IVA));
@@ -336,7 +345,6 @@ body.ver-interno .interno { display: block; }
     $("o-conv").textContent = conv; $("o-resv").textContent = int(resv);
     $("s-min").textContent = "≈ " + int(llam * dur * 30) + " minutos al mes";
     ["f-llam", "f-dur"].forEach(function (id) { $(id).style.opacity = on.voz ? 1 : .4; });
-    $("llam").disabled = $("dur").disabled = !on.voz;
     $("supuestos").textContent = "Supuestos de este cálculo: " +
       (on.voz ? llam + " llamadas por día de " + String(dur).replace(".", ",") + " min (" + int(min) + " min al mes), " : "sin agente de voz, ") +
       conv + " conversaciones de texto por día y " + int(resv) + " reservas al mes. Son estimaciones: hoy no hay estadística de estos volúmenes.";
@@ -392,6 +400,18 @@ body.ver-interno .interno { display: block; }
     var e2 = [mantIva + prov[0] + ivaB[0], mantIva + prov[1] + ivaB[1]];
     $("e2Rng").textContent = rng(e2[0], e2[1]);
 
+    // escenario 3 (sin voz)
+    var prov3 = [prov[0] - voz[0], prov[1] - voz[1]];
+    var ivaB3 = [prov3[0] * IVA, prov3[1] * IVA];
+    $("e3Mant").textContent = money(mantIva);
+    $("e3Fijo").textContent = rng(FIJO[0], FIJO[1]);
+    $("e3Ia").textContent = rng(ia[0], ia[1]);
+    $("e3Meta").textContent = rng(meta[0], meta[1]);
+    $("e3IaD").textContent = iaTxt; $("e3MetaD").textContent = metaTxt;
+    $("e3IvaB").textContent = rng(ivaB3[0], ivaB3[1]);
+    var e3 = [mantIva + prov3[0] + ivaB3[0], mantIva + prov3[1] + ivaB3[1]];
+    $("e3Rng").textContent = rng(e3[0], e3[1]);
+
     // OpenTable
     var ot = parseFloat($("ot").value);
     var out = $("otOut"), sec = $("secOT");
@@ -402,6 +422,7 @@ body.ver-interno .interno { display: block; }
         '<tr><td>OpenTable hoy (' + money(ot, 0) + ' × 12)</td><td class="num">' + money(ot * 12, 0) + '</td></tr>' +
         '<tr class="solo-1"><td>Escenario 1 desde el segundo año<span class="d">Sin instalación: solo la mensualidad, que además incluye sitio, CRM y agentes</span></td><td class="num">' + money(e1y, 0) + '</td></tr>' +
         '<tr class="solo-2"><td>Escenario 2 desde el segundo año<span class="d">Sin instalación: mantenimiento y proveedores estimados</span></td><td class="num">' + rng(e2y[0], e2y[1]) + '</td></tr>' +
+        '<tr class="solo-3"><td>Escenario 3 desde el segundo año<span class="d">Sin instalación y sin agente de voz</span></td><td class="num">' + rng(e3[0] * 12, e3[1] * 12) + '</td></tr>' +
         '</tbody></table><p class="note" style="margin-top:10px">OpenTable solo cubre reservas. La mensualidad del sistema propio incluye además el sitio, el CRM y los agentes. Se recomienda apagar OpenTable por etapas, cuando la mayoría de reservas ya llegue por canales propios.</p>';
       sec.classList.remove("vacio");
     } else {
@@ -410,18 +431,12 @@ body.ver-interno .interno { display: block; }
     }
 
     // pagos
-    var sis = sub - (on.sitio ? PRECIO.sitio : 0);
     var h = "";
-    if (on.sitio) {
-      var s2 = PRECIO.sitio * (1 + IVA) / 2;
-      h += row("Sitio · al aprobar", "50% del sitio, contra el visto bueno de la versión final", s2);
-      h += row("Sitio · al publicar", "50% del sitio, contra el sitio oficial en insurgentes21.com", s2);
-    }
-    var x = sis * (1 + IVA) / 2;
-    h += row("Sistemas · al arrancar", "50% para el servidor e iniciar la instalación", x);
-    h += row("Sistemas · al activar", "50% contra los agentes atendiendo en automático", x);
+    var x = sub * (1 + IVA) / 2;
+    h += row("Al aprobar", "50% para iniciar la implementación", x);
+    h += row("Al activar", "50% contra el CRM y los agentes funcionando", x);
     h += '<div><span class="when">Cada mes</span><span>Desde la activación de los canales</span><span class="num">' +
-      '<span class="solo-1">' + money(e1 * (1 + IVA)) + '</span>' + '<span class="solo-2">' + money(mantIva) + ' + proveedores</span></span></div>';
+      '<span class="solo-1">' + money(e1 * (1 + IVA)) + '</span>' + '<span class="solo-2">' + rng(e2[0], e2[1]) + ' estimado</span>' + '<span class="solo-3">' + rng(e3[0], e3[1]) + ' estimado</span></span></div>';
     $("steps").innerHTML = h;
     syncPick();
   }
@@ -430,6 +445,7 @@ body.ver-interno .interno { display: block; }
   function syncPick() {
     $("esc1").classList.toggle("sel", pick === 1);
     $("esc2").classList.toggle("sel", pick === 2);
+    $("esc3").classList.toggle("sel", pick === 3);
     document.querySelectorAll(".pick").forEach(function (b) {
       var n = +b.dataset.pick;
       b.textContent = pick === n ? "Escenario " + n + " elegido ✓" : "Elegir escenario " + n;
@@ -438,20 +454,20 @@ body.ver-interno .interno { display: block; }
     $("dl").disabled = !pick;
     $("dl").textContent = pick ? "Descargar escenario " + pick + " (PDF)" : "Elegí un escenario para descargar";
     // en pantalla mostrar ambas filas de cada escenario
-    document.querySelectorAll("#steps .solo-1, #steps .solo-2").forEach(function (el) {
+    document.querySelectorAll("#steps .solo-1, #steps .solo-2, #steps .solo-3").forEach(function (el) {
       el.style.display = (pick && !el.classList.contains("solo-" + pick)) ? "none" : "";
     });
   }
 
   function imprimir(modo) {
-    document.body.classList.remove("print-1", "print-2");
+    document.body.classList.remove("print-1", "print-2", "print-3");
     if (modo) document.body.classList.add("print-" + modo);
-    if (!modo) document.querySelectorAll("#steps .solo-1, #steps .solo-2").forEach(function (el) { el.style.display = ""; });
+    if (!modo) document.querySelectorAll("#steps .solo-1, #steps .solo-2, #steps .solo-3").forEach(function (el) { el.style.display = ""; });
     var t = document.title;
     document.title = modo ? "Cotizacion-CT01-Insurgentes21-Escenario" + modo : "Cotizacion-CT01-Insurgentes21";
     window.print();
     document.title = t;
-    document.body.classList.remove("print-1", "print-2");
+    document.body.classList.remove("print-1", "print-2", "print-3");
     syncPick();
   }
 
